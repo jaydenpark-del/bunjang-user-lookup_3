@@ -1,0 +1,1621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bunjang Global — Brand Snapshot Survey 분석 리포트</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0d0d;
+    --surface: #141414;
+    --card: #1a1a1a;
+    --card-hover: #1f1f1f;
+    --border: #2a2a2a;
+    --accent: #FF5C1A;
+    --accent2: #FFB347;
+    --accent3: #3ECFAA;
+    --accent4: #6FA8FF;
+    --warn: #e05555;
+    --text: #f0ede8;
+    --muted: #888;
+    --subtle: #555;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--bg); color: var(--text);
+    font-family: 'DM Sans', sans-serif; font-weight: 300;
+    line-height: 1.7;
+  }
+
+  /* HEADER */
+  header {
+    padding: 100px 60px 80px;
+    border-bottom: 1px solid var(--border);
+    position: relative; overflow: hidden;
+  }
+  header::before {
+    content: ''; position: absolute;
+    top: -150px; right: -150px;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,92,26,0.15), transparent 70%);
+    pointer-events: none;
+  }
+  header::after {
+    content: ''; position: absolute;
+    bottom: -100px; left: -100px;
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(62,207,170,0.08), transparent 70%);
+    pointer-events: none;
+  }
+  .label {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px; font-weight: 600;
+    letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 24px;
+  }
+  h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(56px, 8vw, 110px);
+    line-height: 0.92; letter-spacing: 0.02em;
+    color: var(--text); max-width: 900px;
+    margin-bottom: 28px; position: relative;
+  }
+  h1 span { color: var(--accent); }
+  .subtitle {
+    font-family: 'DM Serif Display', serif;
+    font-style: italic; font-size: 22px;
+    color: var(--muted); max-width: 700px;
+    margin-bottom: 36px; position: relative;
+  }
+  .meta {
+    color: var(--muted); font-size: 13px;
+    display: flex; gap: 32px; flex-wrap: wrap;
+    margin-top: 32px; position: relative;
+  }
+  .meta strong { color: var(--text); }
+
+  /* LAYOUT */
+  main {
+    max-width: 1280px; margin: 0 auto;
+    padding: 0 60px 120px;
+  }
+  section { margin-top: 96px; }
+  .section-intro { margin-bottom: 36px; }
+
+  h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 42px; letter-spacing: 0.05em;
+    color: var(--text); margin-bottom: 12px;
+    display: flex; align-items: center; gap: 16px;
+  }
+  h2::before {
+    content: ''; display: inline-block;
+    width: 6px; height: 36px; border-radius: 3px;
+    background: var(--accent); flex-shrink: 0;
+  }
+  h2.green::before { background: var(--accent3); }
+  h2.gold::before { background: var(--accent2); }
+
+  h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 24px; letter-spacing: 0.04em;
+    color: var(--accent); margin: 40px 0 16px;
+    padding-left: 22px; position: relative;
+  }
+  h3::before {
+    content: ''; position: absolute;
+    left: 0; top: 8px;
+    width: 12px; height: 2px; background: var(--accent);
+  }
+  h3.green { color: var(--accent3); }
+  h3.green::before { background: var(--accent3); }
+  h3.gold { color: var(--accent2); }
+  h3.gold::before { background: var(--accent2); }
+
+  .section-desc {
+    color: var(--muted); font-size: 14px;
+    padding-left: 22px; max-width: 760px;
+  }
+
+  p { margin-bottom: 14px; }
+
+  /* EXEC SUMMARY */
+  .exec-summary {
+    background: linear-gradient(135deg, rgba(255,92,26,0.06), rgba(62,207,170,0.04));
+    border: 1px solid rgba(255,92,26,0.2);
+    border-radius: 18px;
+    padding: 48px 52px; margin-top: 40px;
+  }
+  .exec-summary h3 {
+    margin-top: 0; padding-left: 0;
+    color: var(--accent); margin-bottom: 24px;
+  }
+  .exec-summary h3::before { display: none; }
+  .exec-summary ol {
+    list-style: none; counter-reset: exec-counter;
+    display: flex; flex-direction: column; gap: 18px;
+  }
+  .exec-summary ol li {
+    counter-increment: exec-counter;
+    padding-left: 48px; position: relative;
+    font-size: 15px; color: var(--text);
+    line-height: 1.7;
+  }
+  .exec-summary ol li::before {
+    content: counter(exec-counter, decimal-leading-zero);
+    position: absolute; left: 0; top: 0;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 24px; color: var(--accent);
+    letter-spacing: 0.04em;
+  }
+  .exec-summary strong { color: var(--accent2); font-weight: 500; }
+
+  /* STAT CARDS */
+  .stat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 16px; margin: 32px 0;
+  }
+  .stat-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 12px; padding: 32px 24px;
+    text-align: center; transition: all 0.2s;
+  }
+  .stat-card:hover { border-color: var(--accent); background: var(--card-hover); }
+  .stat-card .num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 60px; line-height: 1;
+    color: var(--accent); margin-bottom: 8px;
+  }
+  .stat-card .num.green { color: var(--accent3); }
+  .stat-card .num.gold { color: var(--accent2); }
+  .stat-card .num.blue { color: var(--accent4); }
+  .stat-card .num.warn { color: var(--warn); }
+  .stat-card .stat-label {
+    font-size: 12px; color: var(--muted);
+    letter-spacing: 0.05em; line-height: 1.4;
+  }
+  .stat-card .stat-sub {
+    font-size: 11px; color: var(--subtle);
+    margin-top: 6px;
+  }
+
+  /* BARS */
+  .bar-group {
+    display: flex; flex-direction: column; gap: 14px;
+    margin: 24px 0 36px;
+  }
+  .bar-row {
+    display: grid;
+    grid-template-columns: 240px 1fr 90px;
+    align-items: center; gap: 16px;
+  }
+  .bar-row-label {
+    font-size: 13px; color: var(--text);
+    text-align: right; line-height: 1.3;
+  }
+  .bar-track {
+    height: 30px; background: var(--surface);
+    border-radius: 6px; overflow: hidden;
+    position: relative;
+  }
+  .bar-fill {
+    height: 100%; border-radius: 6px;
+    background: var(--accent); transition: width 0.6s ease;
+  }
+  .bar-fill.green { background: var(--accent3); }
+  .bar-fill.gold { background: var(--accent2); }
+  .bar-fill.blue { background: var(--accent4); }
+  .bar-fill.muted { background: var(--subtle); }
+  .bar-fill.warn { background: var(--warn); }
+  .bar-val {
+    font-size: 13px; font-weight: 500;
+    color: var(--muted); text-align: right;
+  }
+
+  /* OBSERVATION CARDS */
+  .obs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 20px; margin-top: 28px;
+  }
+  .obs-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 14px; padding: 28px;
+  }
+  .obs-card.accent { border-color: rgba(255,92,26,0.3); }
+  .obs-card.green { border-color: rgba(62,207,170,0.25); }
+  .obs-card.warn { border-color: rgba(224,85,85,0.3); }
+  .obs-card.gold { border-color: rgba(255,179,71,0.3); }
+  .obs-card .ic-label {
+    font-size: 10px; font-weight: 600;
+    letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 12px;
+  }
+  .obs-card.green .ic-label { color: var(--accent3); }
+  .obs-card.warn .ic-label { color: var(--warn); }
+  .obs-card.gold .ic-label { color: var(--accent2); }
+  .obs-card .ic-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 19px; line-height: 1.3;
+    color: var(--text); margin-bottom: 14px;
+  }
+  .obs-card p {
+    font-size: 13px; color: var(--muted);
+    line-height: 1.7; margin-bottom: 8px;
+  }
+  .obs-card p:last-child { margin-bottom: 0; }
+  .obs-card strong { color: var(--text); font-weight: 500; }
+
+  /* QUOTES */
+  .quote-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 14px; margin-top: 16px;
+  }
+  .quote-card {
+    background: var(--surface);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 10px 10px 0;
+    padding: 18px 22px;
+    font-family: 'DM Serif Display', serif;
+    font-style: italic; font-size: 14px;
+    line-height: 1.6; color: var(--text); opacity: 0.92;
+  }
+  .quote-card.green { border-color: var(--accent3); }
+  .quote-card.gold { border-color: var(--accent2); }
+  .quote-card.warn { border-color: var(--warn); }
+  .quote-card.blue { border-color: var(--accent4); }
+
+  /* PAIN-POINT TABLE */
+  .pain-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 14px; padding: 32px;
+    margin-bottom: 16px;
+  }
+  .pain-card.severe { border-color: rgba(224,85,85,0.4); }
+  .pain-header {
+    display: flex; justify-content: space-between;
+    align-items: flex-start; margin-bottom: 18px;
+    flex-wrap: wrap; gap: 16px;
+  }
+  .pain-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px; color: var(--text);
+    line-height: 1.3;
+  }
+  .severity {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 10px; letter-spacing: 0.1em;
+    text-transform: uppercase; padding: 4px 12px;
+    border-radius: 100px;
+    background: rgba(224,85,85,0.1); color: var(--warn);
+    border: 1px solid rgba(224,85,85,0.3);
+    flex-shrink: 0;
+  }
+  .severity.med {
+    background: rgba(255,179,71,0.1); color: var(--accent2);
+    border-color: rgba(255,179,71,0.3);
+  }
+  .severity.low {
+    background: rgba(136,136,136,0.1); color: var(--muted);
+    border-color: rgba(136,136,136,0.3);
+  }
+  .pain-body {
+    font-size: 14px; color: var(--muted);
+    line-height: 1.7; margin-bottom: 18px;
+  }
+  .pain-body strong { color: var(--text); }
+  .pain-quotes {
+    border-top: 1px solid var(--border);
+    padding-top: 18px; margin-top: 18px;
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .pain-quotes-label {
+    font-size: 10px; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--subtle);
+    margin-bottom: 6px;
+  }
+  .mini-quote {
+    font-family: 'DM Serif Display', serif;
+    font-style: italic; font-size: 13px;
+    color: var(--text); opacity: 0.85;
+    padding-left: 14px;
+    border-left: 2px solid var(--border);
+    line-height: 1.5;
+  }
+
+  /* COMPETITOR TABLE */
+  .comp-table {
+    width: 100%; border-collapse: collapse;
+    font-size: 13px; margin-top: 16px;
+  }
+  .comp-table th {
+    text-align: left; font-size: 10px;
+    font-weight: 600; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--subtle);
+    padding: 0 16px 14px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .comp-table td {
+    padding: 14px 16px 14px 0;
+    border-bottom: 1px solid var(--border);
+    color: var(--muted); vertical-align: top;
+  }
+  .comp-table td:first-child {
+    color: var(--text); font-weight: 500;
+    white-space: nowrap; min-width: 140px;
+  }
+  .comp-table td .strength {
+    color: var(--accent3); font-size: 12px;
+    display: block; margin-top: 4px;
+  }
+
+  /* POSITIVE SECTION */
+  .positive-banner {
+    background: linear-gradient(135deg, rgba(62,207,170,0.08), rgba(255,179,71,0.05));
+    border: 1px solid rgba(62,207,170,0.25);
+    border-radius: 18px;
+    padding: 48px 52px;
+    margin: 48px 0 32px;
+    position: relative; overflow: hidden;
+  }
+  .positive-banner::before {
+    content: '♥'; position: absolute;
+    top: 20px; right: 32px;
+    font-size: 80px; color: rgba(62,207,170,0.08);
+    font-family: serif;
+  }
+  .positive-banner h3 {
+    margin-top: 0; padding-left: 0;
+    color: var(--accent3); font-size: 28px;
+    margin-bottom: 14px;
+  }
+  .positive-banner h3::before { display: none; }
+  .positive-banner p {
+    font-size: 16px; color: var(--text);
+    line-height: 1.7; max-width: 720px;
+  }
+
+  .love-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 14px; margin-top: 20px;
+  }
+  .love-card {
+    background: linear-gradient(135deg, var(--card), rgba(62,207,170,0.04));
+    border: 1px solid rgba(62,207,170,0.2);
+    border-radius: 12px;
+    padding: 22px 24px;
+    font-family: 'DM Serif Display', serif;
+    font-style: italic; font-size: 14px;
+    line-height: 1.65; color: var(--text);
+    position: relative;
+  }
+  .love-card::before {
+    content: '"'; position: absolute;
+    top: 8px; left: 14px;
+    font-size: 36px; color: rgba(62,207,170,0.3);
+    line-height: 1;
+  }
+  .love-card .love-text { padding-left: 18px; }
+  .love-card .love-attr {
+    display: block; margin-top: 10px;
+    font-family: 'DM Sans', sans-serif;
+    font-style: normal; font-size: 11px;
+    color: var(--accent3); letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  /* BADGES */
+  .badge-grid {
+    display: flex; flex-wrap: wrap; gap: 10px;
+    margin: 16px 0;
+  }
+  .badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 100px; padding: 8px 16px;
+    font-size: 12px; color: var(--text);
+  }
+  .badge-dot {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: var(--accent3); flex-shrink: 0;
+  }
+  .badge-dot.warn { background: var(--warn); }
+  .badge-dot.gold { background: var(--accent2); }
+
+  /* DIVIDER */
+  hr.div { border: none; border-top: 1px solid var(--border); margin: 80px 0; }
+
+  /* DISCLAIMER */
+  .disclaimer {
+    margin-top: 48px; padding: 18px 22px;
+    background: var(--surface); border-radius: 8px;
+    font-size: 12px; color: var(--subtle);
+    line-height: 1.7;
+  }
+
+  /* TOC */
+  .toc {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 14px; padding: 28px 32px;
+    margin: 36px 0 0;
+  }
+  .toc-title {
+    font-size: 11px; letter-spacing: 0.16em;
+    text-transform: uppercase; color: var(--accent);
+    margin-bottom: 18px;
+  }
+  .toc ul { list-style: none; }
+  .toc ul li {
+    padding: 8px 0; font-size: 14px;
+    color: var(--text); display: flex; gap: 12px;
+    border-bottom: 1px dashed var(--border);
+  }
+  .toc ul li:last-child { border-bottom: none; }
+  .toc ul li .toc-num {
+    color: var(--muted); font-weight: 600;
+    min-width: 30px;
+  }
+
+  @media (max-width: 768px) {
+    header { padding: 60px 24px 50px; }
+    main { padding: 0 24px 80px; }
+    .bar-row { grid-template-columns: 1fr; }
+    .bar-row-label { text-align: left; }
+    .exec-summary, .positive-banner { padding: 32px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="label">Bunjang Global · Brand Snapshot Survey · 분석 리포트</div>
+  <h1>What 977<br>users <span>see</span>.</h1>
+  <p class="subtitle">글로벌 유저 977명이 현재 Bunjang Global을 어떻게 인식하고, 무엇을 느끼고, 무엇을 원하는지 — 지금 이 순간의 스냅샷.</p>
+  <div class="meta">
+    <span><strong>수집 기간</strong> — 2026. 04. 22 – 04. 28</span>
+    <span><strong>총 응답</strong> — 977명</span>
+    <span><strong>플랫폼</strong> — Tally</span>
+  </div>
+
+  <div class="toc">
+    <div class="toc-title">목차</div>
+    <ul>
+      <li><span class="toc-num">EXEC</span><span>핵심 요약</span></li>
+      <li><span class="toc-num">01</span><span>응답자 구성 — 누가 답했나</span></li>
+      <li><span class="toc-num">02</span><span>브랜드 첫인상 — 무엇이 떠오르는가</span></li>
+      <li><span class="toc-num">03</span><span>포지셔닝 — 유저들이 내린 정의</span></li>
+      <li><span class="toc-num">04</span><span>브랜드 페르소나 — 장소와 사람으로 비유한다면</span></li>
+      <li><span class="toc-num">05</span><span>카테고리 인식 — Bunjang은 어떤 종류의 플랫폼인가</span></li>
+      <li><span class="toc-num">06</span><span>유저들이 직접 쓴 표현들</span></li>
+      <li><span class="toc-num">07</span><span>쇼핑 중 느끼는 감정</span></li>
+      <li><span class="toc-num">08</span><span>신뢰는 어떻게 형성되는가</span></li>
+      <li><span class="toc-num">09</span><span>경쟁 플랫폼 — 함께 쓰는 곳들</span></li>
+      <li><span class="toc-num">10</span><span>페인포인트 — 9가지 디테일</span></li>
+      <li><span class="toc-num">11</span><span>좋은 소식 — 사랑받는 것들</span></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+
+  <!-- EXECUTIVE SUMMARY -->
+  <section>
+    <div class="section-intro">
+      <h2>핵심 요약</h2>
+      <p class="section-desc">977명의 응답을 관통하는 7가지 관찰. 디테일 근거는 각 섹션에서 확인.</p>
+    </div>
+
+    <div class="exec-summary">
+      <h3>EXEC SUMMARY</h3>
+      <ol>
+        <li><strong>응답자 977명 중 43%가 실구매 경험자, 57%는 비구매자.</strong> 비구매자 비중이 절반을 넘는다는 것은 — Bunjang을 알고 있고 관심도 있지만, 아직 첫 거래에 닿지 못한 유저층이 두텁다는 의미.</li>
+        <li><strong>"Korean vibe"가 첫인상 1위(49%), "Fandom stuff"가 2위(44%), "Secondhand"가 3위(29%).</strong> 유저들이 Bunjang이라는 이름을 봤을 때 가장 먼저 떠올리는 것은 "한국적임"과 "팬덤". 중고 인식도 결코 작지 않다.</li>
+        <li><strong>유저들이 가장 많이 동의하는 정의는 "The place to find things you can't get anywhere else"(38%).</strong> 어디서도 구할 수 없는 것을 찾는 곳 — Bunjang을 한 문장으로 정의해달라고 했을 때 가장 많이 선택된 답.</li>
+        <li><strong>Bunjang은 두 가지 페르소나로 동시에 인식된다 — Collector(34%)와 Festival fan(34%).</strong> 진지한 큐레이터와 열정 가득한 팬이 거의 정확히 동률. 한쪽으로만 정의할 수 없는 두 얼굴.</li>
+        <li><strong>구매 경험자의 52%는 쇼핑할 때 "Hype" — 갈망하던 것을 손에 넣는 성취감을 느낀다.</strong> 27%는 "Relief — 안전하게 도착했다는 안도감". 압도적 다수가 긍정 감정을 가장 강하게 느낌.</li>
+        <li><strong>구매자의 46%는 거래 중 한 번 이상 우려/불안을 경험했다.</strong> 우려의 가장 큰 축은 셀러 커뮤니케이션 불가, 묶음 리스팅 가격 모호성, 가품 우려, 셀러발 일방 취소.</li>
+        <li><strong>신뢰 형성의 1순위 경로는 "리뷰"다.</strong> 423명의 자유응답에서 절대다수가 reviews를 신뢰의 핵심 요소로 꼽음. Reddit이 구체적 검증 채널로 자주 등장. 영어 로컬라이제이션 품질도 신뢰 조건으로 반복 언급됨.</li>
+      </ol>
+    </div>
+  </section>
+
+  <hr class="div">
+
+  <!-- SECTION 1 -->
+  <section id="s1">
+    <div class="section-intro">
+      <h2>01 · 응답자 구성</h2>
+      <p class="section-desc">응답한 977명은 누구인가. 구매 경험 여부, 우려 경험, 타 플랫폼 병행 사용 현황.</p>
+    </div>
+
+    <div class="stat-grid">
+      <div class="stat-card">
+        <div class="num">977</div>
+        <div class="stat-label">총 응답 수</div>
+      </div>
+      <div class="stat-card">
+        <div class="num green">423</div>
+        <div class="stat-label">실구매 경험자</div>
+        <div class="stat-sub">43.3%</div>
+      </div>
+      <div class="stat-card">
+        <div class="num gold">554</div>
+        <div class="stat-label">비구매자</div>
+        <div class="stat-sub">56.7%</div>
+      </div>
+      <div class="stat-card">
+        <div class="num warn">194</div>
+        <div class="stat-label">우려 경험자</div>
+        <div class="stat-sub">구매자 중 45.9%</div>
+      </div>
+      <div class="stat-card">
+        <div class="num blue">251</div>
+        <div class="stat-label">타 플랫폼 병행</div>
+        <div class="stat-sub">구매자 중 59.3%</div>
+      </div>
+    </div>
+
+    <div class="obs-grid">
+      <div class="obs-card accent">
+        <div class="ic-label">관찰 ①</div>
+        <div class="ic-title">비구매자가 절반 이상 — Bunjang을 외부에서 보는 시선이 지배적</div>
+        <p>977명 중 554명이 아직 구매한 적 없는 유저. <strong>이들이 Bunjang을 어떻게 인식하느냐가 사실상 "외부에서 본 Bunjang의 모습"</strong>이라고 봐도 무방하다. 첫 구매 진입 전 단계에서 어떤 인식이 형성되는지가 본 리포트의 가장 핵심적인 정보 자산.</p>
+      </div>
+      <div class="obs-card green">
+        <div class="ic-label">관찰 ②</div>
+        <div class="ic-title">구매자의 절반 이상은 큰 어려움 없이 거래 완료</div>
+        <p>구매 경험자 423명 중 229명(54%)은 별다른 우려 없이 거래를 마쳤다고 응답. <strong>한 번 첫 거래에 도달하기만 하면 절반 이상은 매끄러운 경험을 가진다</strong>는 것 — 진입 단계만 통과하면 retention이 잘 돌아가는 구조.</p>
+      </div>
+      <div class="obs-card warn">
+        <div class="ic-label">관찰 ③</div>
+        <div class="ic-title">구매자의 60%가 다른 플랫폼도 함께 쓴다</div>
+        <p>구매 경험자 423명 중 251명(59%)이 타 플랫폼 병행 사용. 다른 플랫폼에서 채울 수 없는 것을 Bunjang에서 채우거나, 혹은 그 반대. <strong>유저들의 쇼핑 풍경 안에서 Bunjang은 "유일한 곳"이 아니라 "여러 곳 중 한 곳"</strong>이라는 현실이 그대로 드러남.</p>
+      </div>
+    </div>
+  </section>
+
+  <hr class="div">
+
+  <!-- SECTION 2 -->
+  <section id="s2">
+    <div class="section-intro">
+      <h2>02 · 브랜드 첫인상</h2>
+      <p class="section-desc">"Bunjang이라는 이름을 봤을 때 가장 먼저 무엇이 떠오르나요?" (최대 3개 선택, 977명)</p>
+    </div>
+
+    <div class="bar-group">
+      <div class="bar-row">
+        <div class="bar-row-label">Korean vibe / Feels Korean</div>
+        <div class="bar-track"><div class="bar-fill" style="width: 100%"></div></div>
+        <div class="bar-val">480명 · 49%</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-row-label">Fandom stuff / Fan merch</div>
+        <div class="bar-track"><div class="bar-fill gold" style="width: 88%"></div></div>
+        <div class="bar-val">425명 · 44%</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-row-label">Secondhand / Used goods</div>
+        <div class="bar-track"><div class="bar-fill warn" style="width: 59%"></div></div>
+        <div class="bar-val">285명 · 29%</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-row-label">Hard to find / Unique items</div>
+        <div class="bar-track"><div class="bar-fill green" style="width: 54%"></div></div>
+        <div class="bar-val">258명 · 26%</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-row-label">Not Sure</div>
+        <div class="bar-track"><div class="bar-fill muted" style="width: 23%"></div></div>
+        <div class="bar-val">112명 · 12%</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-row-label">Just another online marketplace</div>
+        <div class="bar-track"><div class="bar-fill muted" style="width: 16%"></div></div>
+        <div class="bar-val">78명 · 8%</div>
+      </div>
+    </div>
+
+    <div class="obs-grid">
+      <div class="obs-card accent">
+        <div class="ic-label">관찰 ①</div>
+        <div class="ic-title">"Korean"이 압도적 1위 — 49%가 한국적임을 가장 먼저 떠올림</div>
+        <p>거의 절반이 첫인상으로 "Korean vibe"를 선택. Bunjang이라는 이름 자체가 한국이라는 정체성과 강하게 연결되어 있음을 보여주는 데이터. 한국 자체가 자산으로 작동.</p>
+      </div>
+      <div class="obs-card gold">
+        <div class="ic-label">관찰 ②</div>
+        <div class="ic-title">"Fandom"이 두 번째 — Bunjang = 팬덤 공간이라는 인식</div>
+        <p>425명(44%)이 "Fandom stuff / Fan merch"를 떠올림. <strong>K-pop 팬덤 정체성이 Bunjang에 강하게 박혀 있다</strong>. 이는 첫인상에서 1위 키워드(Korean)와 함께 가장 많이 동시 선택되는 조합.</p>
+      </div>
+      <div class="obs-card warn">
+        <div class="ic-label">관찰 ③</div>
+        <div class="ic-title">"Secondhand"가 29% — 결코 작지 않은 인식 레이어</div>
+        <p>유저 3명 중 1명꼴로 Bunjang을 첫인상에 "중고"로 떠올림. 이 인식 자체가 부정적이지는 않으나 — 보통 secondhand는 가격(저렴함)과 리스크(가품·상태) 양면 인식을 동반한다는 점에서 다음 페인포인트 섹션과 함께 읽어야 한다.</p>
+      </div>
+      <div class="obs-card green">
+        <div class="ic-label">관찰 ④</div>
+        <div class="ic-title">"Just another marketplace"는 8%에 불과</div>
+        <p>"그냥 흔한 마켓플레이스"라는 응답은 977명 중 78명. 즉 <strong>유저들 대다수는 Bunjang을 일반 쇼핑몰과는 구별된 무언가로 본다</strong>. 차별화된 인식 자체는 이미 형성되어 있다.</p>
+      </div>
+    </div>
+
+    <h3>주관식 답변에 자주 등장한 자유 키워드</h3>
+    <div class="badge-grid">
+      <span class="badge"><span class="badge-dot"></span> Rare exclusive merchandise</span>
+      <span class="badge"><span class="badge-dot"></span> Photocards</span>
+      <span class="badge"><span class="badge-dot"></span> Collectors</span>
+      <span class="badge"><span class="badge-dot"></span> Cheaper prices</span>
+      <span class="badge"><span class="badge-dot"></span> Korean city / atmosphere</span>
+      <span class="badge"><span class="badge-dot"></span> K-pop merch</span>
+    </div>
+  </section>
+
+  <hr class="div">
+
+  <!-- SECTION 3 -->
+  <section id="s3">
+    <div class="section-intro">
+      <h2>03 · 포지셔닝</h2>
+      <p class="section-desc">"Bunjang을 가장 잘 설명하는 한 문장은?" (단일 선택, 977명)</p>
+    </div>
+
+    <div class="bar-group">
+      <div class="bar-row">
+        <div class="bar-row-label">The place to find things you<br>can't get anywhere else</div>
+        <div class="bar-track"><div class="bar-fill" style="width: 100%"></div></div>
+        <div class="bar-val">371명 · 38%</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-row-label">A bridge between Korea<br>and the rest of the world</div>
+        <div class="bar-track"><div class="bar-fill gold" style="width: 75%"></div></div>
+        <div class="bar-val">279명 · 29%</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-row-label">A legit platform to buy<br>straight from Korea</div>
+        <div class="bar-track"><div class="bar-fill green" style="width: 55%"></div></div>
+        <div class="bar-val">205명 · 21%</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-row-label">A platform for people who<br>know what they want to shop</div>
+        <div class="bar-track"><div class="bar-fill muted" style="width: 27%"></div></div>
+        <div class="bar-val">100명 · 10%</div>
+      </div>
+    </div>
+
+    <div class="obs-grid">
+      <div class="obs-card accent">
+        <div class="ic-label">관찰 ①</div>
+        <div class="ic-title">"Can't get anywhere else"가 1위 — 38%가 동의</div>
+        <p>유저들이 한 문장으로 Bunjang을 정의해달라는 요청에 가장 많이 선택한 표현. <strong>Bunjang을 정의하는 가장 단단한 코어는 "어디서도 구할 수 없는 것을 찾는 곳"</strong>이라는 것.</p>
+      </div>
+      <div class="obs-card green">
+        <div class="ic-label">관찰 ②</div>
+        <div class="ic-title">"Bridge"가 2위 — 관계형 인식이 29%</div>
+        <p>"한국과 세계를 잇는 다리"라는 정의가 두 번째로 많이 선택됨. <strong>Bunjang을 단순 쇼핑몰이 아니라 한국과 자신을 연결해주는 매개체로 인식하는 유저</strong>가 거의 셋 중 한 명.</p>
+      </div>
+      <div class="obs-card">
+        <div class="ic-label">관찰 ③</div>
+        <div class="ic-title">상위 두 답변의 합이 67%</div>
+        <p>"Can't get anywhere else"(38%) + "Bridge between Korea and the world"(29%) = 67%. 즉 <strong>유저 3분의 2가 Bunjang을 "독보적 매물"이거나 "한국과의 연결"로 정의</strong>한다. 이 두 가지가 Bunjang에 대한 머릿속 정의의 양대 축.</p>
+      </div>
+      <div class="obs-card warn">
+        <div class="ic-label">관찰 ④</div>
+        <div class="ic-title">"Legit platform"이 21%에 머묾</div>
+        <p>"믿고 살 수 있는 플랫폼"이라는 정의를 선택한 유저는 5명 중 1명. 차별화된 인식은 강하지만 <strong>신뢰 레이어는 상대적으로 약하다</strong>는 데이터. 첫 구매 전환의 마찰점과 직결되는 부분.</p>
+      </div>
+    </div>
+  </section>
+
+  <hr class="div">
+
+  <!-- SECTION 4 -->
+  <section id="s4">
+    <div class="section-intro">
+      <h2>04 · 브랜드 페르소나</h2>
+      <p class="section-desc">두 개의 직관 질문 — 장소로 비유한다면? 사람으로 비유한다면?</p>
+    </div>
+
+    <h3>장소 — "Bunjang의 분위기와 가장 가까운 장소는?"</h3>
+    <div class="bar-group">
+      <div class="bar-row">
+        <div class="bar-row-label">A rare goods collection shop</div>
+        <div class="bar-track"><div class="bar-fill" style="width: 100%"></div></div>
+        <div class="bar-val">465명 · 48%</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-row-label">Korean fan meeting</div>
+        <div class="bar-track"><div class="bar-fill gold" style="width: 46%"></div></div>
+        <div class="bar-val">213명 · 22%</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-row-label">Korean street night market</div>
+        <div class="bar-track"><div class="bar-fill green" style="width: 35%"></div></div>
+        <div class="bar-val">162명 · 17%</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-row-label">A clean department store</div>
+        <div class="bar-track"><div class="bar-fill muted" style="width: 29%"></div></div>
+        <div class="bar-val">137명 · 14%</div>
+      </div>
+    </div>
+
+    <h3>사람 — "Bunjang이 사람이라면 어떤 스타일?"</h3>
+    <div class="bar-group">
+      <div class="bar-row">
+        <div class="bar-row-label">A collector who curates rare finds</div>
+        <div class="bar-track"><div class="bar-fill" style="width: 100%"></div></div>
+        <div class="bar-val">333명 · 34%</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-row-label">A fan selling merch at a music festival</div>
+        <div class="bar-track"><div class="bar-fill gold" style="width: 96%"></div></div>
+        <div class="bar-val">321명 · 33%</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-row-label">An ambassador connecting Korea<br>and the world</div>
+        <div class="bar-track"><div class="bar-fill green" style="width: 50%"></div></div>
+        <div class="bar-val">167명 · 17%</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-row-label">A logistics pro who ships fast<br>and accurately</div>
+        <div class="bar-track"><div class="bar-fill muted" style="width: 47%"></div></div>
+        <div class="bar-val">156명 · 16%</div>
+      </div>
+    </div>
+
+    <div class="obs-grid">
+      <div class="obs-card accent">
+        <div class="ic-label">관찰 ①</div>
+        <div class="ic-title">"Rare goods collection shop" — 거의 절반이 선택한 장소</div>
+        <p>465명(48%)이 Bunjang의 분위기를 "희귀한 물건들을 모아놓은 가게"로 비유. <strong>유저들에게 Bunjang은 누군가가 직접 골라 모아놓은 큐레이션 공간</strong>으로 인식된다. 차가운 물류 플랫폼(department store, logistics pro)이 아닌 따뜻한 큐레이션 공간.</p>
+      </div>
+      <div class="obs-card gold">
+        <div class="ic-label">관찰 ②</div>
+        <div class="ic-title">Collector vs Festival fan — 거의 정확히 동률</div>
+        <p>333 vs 321 — Collector(34%)와 Festival fan(33%)이 1퍼센트 차이로 동률. <strong>유저들에게 Bunjang은 "진지한 큐레이터"이면서 동시에 "열정 가득한 팬"</strong>이다. 두 정체성이 공존. 한쪽으로만 정의하면 절반의 유저가 빠진다.</p>
+      </div>
+      <div class="obs-card">
+        <div class="ic-label">관찰 ③</div>
+        <div class="ic-title">"Ambassador"는 17% — 관계형 페르소나는 상대적으로 약함</div>
+        <p>"한국과 세계를 잇는 대사"라는 인식은 167명. 포지셔닝 섹션의 "Bridge"(29%)와 비교하면 흥미로운 갭 — <strong>유저들은 "기능"으로서의 Bridge는 인지하지만, 그 역할을 하는 "사람"으로서는 잘 떠올리지 못한다</strong>. Bunjang을 사람으로 의인화하면 "물건을 가진 사람"이 먼저 떠오르고, "연결하는 사람"은 다음 순위.</p>
+      </div>
+      <div class="obs-card warn">
+        <div class="ic-label">관찰 ④</div>
+        <div class="ic-title">"Logistics pro"는 16% — 효율성·전문성 인식은 가장 약함</div>
+        <p>"빠르고 정확한 배송 전문가"라는 페르소나가 가장 적게 선택됨. <strong>유저들이 Bunjang에 대해 가장 적게 떠올리는 이미지가 "빠른 물류"</strong>라는 것. 배송 페인포인트와 함께 읽으면 — 유저들이 Bunjang에 기대하는 것은 빠른 배송이 아닌 다른 무엇.</p>
+      </div>
+    </div>
+  </section>
+
+  <hr class="div">
+
+  <!-- SECTION 5 -->
+  <section id="s5">
+    <div class="section-intro">
+      <h2>05 · 카테고리 인식</h2>
+      <p class="section-desc">"Bunjang은 어떤 종류의 플랫폼인가?" — 단일 선택, 그리고 더 보고 싶은 카테고리</p>
+    </div>
+
+    <div class="bar-group">
+      <div class="bar-row">
+        <div class="bar-row-label">A platform for K-pop merch &<br>photocards</div>
+        <div class="bar-track"><div class="bar-fill" style="width: 100%"></div></div>
+        <div class="bar-val">357명 · 37%</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-row-label">A general marketplace for<br>Korean products</div>
+        <div class="bar-track"><div class="bar-fill gold" style="width: 92%"></div></div>
+        <div class="bar-val">328명 · 34%</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-row-label">A Korean secondhand<br>trading platform</div>
+        <div class="bar-track"><div class="bar-fill warn" style="width: 65%"></div></div>
+        <div class="bar-val">231명 · 24%</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-row-label">Not Sure</div>
+        <div class="bar-track"><div class="bar-fill muted" style="width: 17%"></div></div>
+        <div class="bar-val">61명 · 6%</div>
+      </div>
+    </div>
+
+    <h3>"어떤 상품이 더 있으면 좋겠나요?" (단일 선택)</h3>
+    <div class="bar-group">
+      <div class="bar-row">
+        <div class="bar-row-label">More K-pop artist merch</div>
+        <div class="bar-track"><div class="bar-fill" style="width: 100%"></div></div>
+        <div class="bar-val">354명 · 36%</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-row-label">I'm good with what's there now</div>
+        <div class="bar-track"><div class="bar-fill green" style="width: 72%"></div></div>
+        <div class="bar-val">254명 · 26%</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-row-label">Japanese, Chinese & Asian<br>pop culture goods</div>
+        <div class="bar-track"><div class="bar-fill blue" style="width: 58%"></div></div>
+        <div class="bar-val">207명 · 21%</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-row-label">Korean fashion & clothing</div>
+        <div class="bar-track"><div class="bar-fill gold" style="width: 35%"></div></div>
+        <div class="bar-val">123명 · 13%</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-row-label">Korean beauty & skincare</div>
+        <div class="bar-track"><div class="bar-fill muted" style="width: 11%"></div></div>
+        <div class="bar-val">39명 · 4%</div>
+      </div>
+    </div>
+
+    <div class="obs-grid">
+      <div class="obs-card accent">
+        <div class="ic-label">관찰 ①</div>
+        <div class="ic-title">두 가지 정체성이 공존 — K-pop 플랫폼과 일반 한국 마켓이 거의 동률</div>
+        <p>"K-pop 굿즈 플랫폼"(37%) vs "일반 한국 마켓"(34%) — 차이는 3퍼센트포인트. <strong>유저들은 Bunjang을 두 가지 카테고리로 동시에 인식</strong>. 어느 한쪽이 압도적이지 않다. K-pop이 입구이지만, 한국 전체를 위한 마켓으로 본다는 인식이 함께 강하게 형성되어 있다.</p>
+      </div>
+      <div class="obs-card">
+        <div class="ic-label">관찰 ②</div>
+        <div class="ic-title">"Secondhand"가 정체성으로는 24% — 첫인상(29%)보다 약간 낮음</div>
+        <p>첫인상에서는 29%가 secondhand를 떠올리지만, "Bunjang은 정확히 무엇이냐"고 정의를 묻자 24%로 줄어듦. <strong>secondhand는 Bunjang의 1차 정체성이라기보다 부수적 연상</strong>이라는 의미.</p>
+      </div>
+      <div class="obs-card green">
+        <div class="ic-label">관찰 ③</div>
+        <div class="ic-title">현재 매물에 만족하는 유저가 26%</div>
+        <p>"지금 있는 것에 만족"이 두 번째로 많이 선택됨. <strong>현재 카탈로그가 핵심 수요를 어느 정도는 채우고 있다</strong>는 신호. 새 카테고리 확장보다 발견·접근성 개선이 더 의미 있을 수 있는 단서.</p>
+      </div>
+      <div class="obs-card gold">
+        <div class="ic-label">관찰 ④</div>
+        <div class="ic-title">Asian pop culture 21% — K-pop 외 수요가 명확히 존재</div>
+        <p>일본·중국·아시아 팝컬처 수요가 5명 중 1명꼴로 등장. K-fashion(13%)도 무시할 수 없는 수준. <strong>K-pop 너머의 카테고리 확장 수요가 통계적으로 분명히 존재</strong>한다.</p>
+      </div>
+    </div>
+  </section>
+
+  <hr class="div">
+
+  <!-- SECTION 6: USER COPY -->
+  <section id="s6">
+    <div class="section-intro">
+      <h2>06 · 유저들이 직접 쓴 표현들</h2>
+      <p class="section-desc">"친구에게 한 문장으로 Bunjang을 소개한다면?" — 423명의 자유응답에서 발견한 표현 패턴과 인상적인 응답들</p>
+    </div>
+
+    <h3>가장 자주 등장한 표현 패턴</h3>
+    <div class="badge-grid">
+      <span class="badge"><span class="badge-dot"></span> "Korean version of Mercari/eBay"</span>
+      <span class="badge"><span class="badge-dot"></span> "find rare/hard-to-find/exclusive items"</span>
+      <span class="badge"><span class="badge-dot"></span> "place to find K-pop merch"</span>
+      <span class="badge"><span class="badge-dot"></span> "secondhand/thrift Korea"</span>
+      <span class="badge"><span class="badge-dot"></span> "good prices / affordable"</span>
+      <span class="badge"><span class="badge-dot"></span> "rabbit hole / treasure hunt"</span>
+    </div>
+
+    <h3 class="green">📌 인상적인 표현들 — 유저가 직접 쓴 문장</h3>
+    <div class="quote-grid">
+      <div class="quote-card">"A friend who knows all the good spots."</div>
+      <div class="quote-card green">"Bunjang is a life saver in my k-pop fangirling era."</div>
+      <div class="quote-card gold">"A haven for your interests and a special grade threat for your wallet."</div>
+      <div class="quote-card blue">"A gateway to Korea."</div>
+      <div class="quote-card">"Thrift online on the other side of the world."</div>
+      <div class="quote-card green">"It's a rabbit hole of items."</div>
+      <div class="quote-card gold">"A platform to find rare photocards."</div>
+      <div class="quote-card blue">"Bunjang takes time but you'll find what you like."</div>
+      <div class="quote-card">"A reliable marketplace to find items you can't find anywhere else."</div>
+      <div class="quote-card green">"You can find K-pop goods that are no longer available."</div>
+      <div class="quote-card gold">"Korean market trusted person."</div>
+      <div class="quote-card warn">"Best to buy only if you're in Korea — it's a nightmare for international buyers." <span style="display:block; font-style:normal; font-size:11px; color:var(--warn); margin-top:8px;">⚠️ 강한 부정 응답도 함께 존재</span></div>
+    </div>
+
+    <h3>자주 등장한 비유 — "친구에게 한 문장으로 소개" 응답 423건 중 5회 이상 언급된 표현</h3>
+    <table class="comp-table">
+      <thead>
+        <tr>
+          <th>비유</th>
+          <th>등장 횟수</th>
+          <th>유저 표현 / 의미</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Marketplace</td>
+          <td><strong style="color:var(--accent);">19건</strong></td>
+          <td>"Korean marketplace", "Online second hand marketplace in Korea" — 일반 명사로 가장 많이 사용됨. Bunjang을 기능적으로 설명할 때의 기본 표현.</td>
+        </tr>
+        <tr>
+          <td>eBay</td>
+          <td><strong style="color:var(--accent);">15건</strong></td>
+          <td>"It's like eBay but for Korean stuff", "Korean version of eBay" — 다른 마켓 비유 중 가장 많이 등장. 잡동사니가 많고 다양한 매물이 있다는 뉘앙스.</td>
+        </tr>
+        <tr>
+          <td>Mercari</td>
+          <td><strong style="color:var(--accent);">7건</strong></td>
+          <td>"Like a Korean version of Mercari", "It's like Mercari where you can get rarer photocards straight from Korea." 일본 시장 비교 대상.</td>
+        </tr>
+        <tr>
+          <td>Treasure</td>
+          <td><strong style="color:var(--accent);">6건</strong></td>
+          <td>"A treasure trove", "Photocard treasure trove", "A website full of treasures" — 발견의 즐거움을 강조하는 비유.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p style="padding-left: 22px; color: var(--muted); font-size: 13px; margin-top: 16px; font-style: italic;">
+      참고: 이 외에 "Friend"(4건), "Korean version of..."(3건), "Gateway"(3건), "Thrift"(2건), "Haven"(2건), "Bridge"(1건), "Rabbit hole"(1건), "Lifesaver"(1건) 등의 표현도 등장했지만, 빈도가 낮아 일반화된 비유로 보기는 어렵다. 다만 일부는 표현 자체가 인상적이어서 다음 섹션의 인용 카드에 포함됨.
+    </p>
+
+    <div class="obs-grid">
+      <div class="obs-card accent">
+        <div class="ic-label">관찰 ①</div>
+        <div class="ic-title">유저들이 Bunjang을 설명하는 가장 흔한 방식 = "Korean marketplace" + "eBay 비유"</div>
+        <p>423개 자유응답 중 "marketplace"(19건)와 "eBay"(15건)가 압도적으로 많이 등장. <strong>유저들이 친구에게 Bunjang을 설명할 때 가장 자주 빌려오는 멘탈 모델은 "한국판 eBay" 또는 "Korean marketplace"</strong>. 다양한 매물이 있는 큰 마켓이라는 인상.</p>
+      </div>
+      <div class="obs-card green">
+        <div class="ic-label">관찰 ②</div>
+        <div class="ic-title">"Life saver in my k-pop fangirling era" — 강한 정서적 표현</div>
+        <p>한 유저는 Bunjang을 "내 K-pop 덕질 시기의 구원자"라고 표현. 빈도는 1건이지만 <strong>이런 정도의 정서적 깊이를 자발적으로 쓰는 유저가 존재한다는 것 자체</strong>가 의미 있음. 단순 쇼핑 도구가 아닌 인생의 한 시기를 함께한 존재로 인식되고 있다는 신호.</p>
+      </div>
+      <div class="obs-card gold">
+        <div class="ic-label">관찰 ③</div>
+        <div class="ic-title">"Treasure trove" — 발견의 즐거움이 일관된 정서로 등장</div>
+        <p>"treasure", "treasure trove" 표현이 6건 등장. <strong>Bunjang을 단순 카탈로그가 아닌 보물찾기 같은 발견의 여정으로 인식</strong>한다는 정서. 깊이 들어가서 무언가를 찾는 행위 자체에서 즐거움을 느끼는 유저들이 일관되게 존재.</p>
+      </div>
+      <div class="obs-card warn">
+        <div class="ic-label">관찰 ④</div>
+        <div class="ic-title">eBay 비유가 Mercari보다 2배 많다 — 글로벌 유저의 첫 멘탈 모델</div>
+        <p>423건 응답 중 eBay는 15건, Mercari는 7건. <strong>유저들이 Bunjang을 친구에게 설명할 때 가장 자주 빌려오는 비유는 "한국판 eBay"</strong>. 이는 "다양한 매물의 마켓"이라는 인식을 보여주는 동시에, Bunjang을 다른 마켓들과 같은 카테고리로 묶어버리는 표현이기도 하다.</p>
+      </div>
+    </div>
+  </section>
+
+  <hr class="div">
+
+  <!-- SECTION 7: EMOTIONS -->
+  <section id="s7">
+    <div class="section-intro">
+      <h2>07 · 쇼핑 중 느끼는 감정</h2>
+      <p class="section-desc">구매 경험자 423명에게 — "Bunjang에서 쇼핑할 때 가장 강하게 느끼는 감정은?"</p>
+    </div>
+
+    <div class="bar-group">
+      <div class="bar-row">
+        <div class="bar-row-label">🌟 Hype — "I actually got the thing<br>I've been hunting for"</div>
+        <div class="bar-track"><div class="bar-fill" style="width: 100%"></div></div>
+        <div class="bar-val">221명 · 52%</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-row-label">😌 Relief — "It's legit and<br>it arrived safely"</div>
+        <div class="bar-track"><div class="bar-fill green" style="width: 52%"></div></div>
+        <div class="bar-val">114명 · 27%</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-row-label">🏆 Pride — "My collection is complete"</div>
+        <div class="bar-track"><div class="bar-fill gold" style="width: 18%"></div></div>
+        <div class="bar-val">40명 · 9%</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-row-label">😵 Overwhelmed — "The whole<br>process was a lot"</div>
+        <div class="bar-track"><div class="bar-fill warn" style="width: 14%"></div></div>
+        <div class="bar-val">31명 · 7%</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-row-label">😤 Frustration — "Shipping took forever"</div>
+        <div class="bar-track"><div class="bar-fill warn" style="width: 8%"></div></div>
+        <div class="bar-val">17명 · 4%</div>
+      </div>
+    </div>
+
+    <div class="obs-grid">
+      <div class="obs-card accent">
+        <div class="ic-label">관찰 ①</div>
+        <div class="ic-title">Hype — 구매자의 절반 이상이 가장 강하게 느끼는 감정</div>
+        <p>구매 경험자 423명 중 221명(52%)이 <strong>"오랫동안 갈망했던 것을 마침내 손에 넣었다"</strong>는 성취감을 가장 강하게 느낀다고 응답. 평범한 쇼핑이 아닌, 사냥 후의 환희에 가까운 감정 구조.</p>
+      </div>
+      <div class="obs-card green">
+        <div class="ic-label">관찰 ②</div>
+        <div class="ic-title">Relief — 구매자의 4명 중 1명은 안도감을 가장 강하게 느낌</div>
+        <p>114명(27%)이 <strong>"진짜였구나, 무사히 도착했구나"</strong>라는 안도감을 1순위 감정으로 선택. 첫 거래 후 신뢰가 형성되는 순간의 정서적 표지. Hype보다 차분하지만 깊이 있는 감정.</p>
+      </div>
+      <div class="obs-card">
+        <div class="ic-label">관찰 ③</div>
+        <div class="ic-title">긍정 감정 합계 = 88%</div>
+        <p>Hype + Relief + Pride = 375명 · 88%. 한 번 거래를 완료한 유저의 <strong>거의 9명 중 8명은 가장 강한 감정으로 긍정적인 정서를 꼽았다</strong>. 구매 직후 유저들의 정서는 압도적으로 좋다.</p>
+      </div>
+      <div class="obs-card warn">
+        <div class="ic-label">관찰 ④</div>
+        <div class="ic-title">Overwhelmed — 7%, "프로세스가 너무 복잡했다"</div>
+        <p>31명(7%)이 <strong>전체 프로세스가 너무 복잡하다</strong>는 감정을 가장 강하게 느낀다고 응답. 적은 수치지만 무시할 수 없음 — 이 유저들은 다음 구매로 이어지지 않을 가능성이 높다.</p>
+      </div>
+    </div>
+  </section>
+
+  <hr class="div">
+
+  <!-- SECTION 8: TRUST -->
+  <section id="s8">
+    <div class="section-intro">
+      <h2>08 · 신뢰는 어떻게 형성되는가</h2>
+      <p class="section-desc">"낯선 해외 사이트를 처음 신뢰하게 만드는 것은?" — 423명 자유응답을 카테고리화</p>
+    </div>
+
+    <table class="comp-table">
+      <thead>
+        <tr>
+          <th>신뢰 신호</th>
+          <th>등장 빈도</th>
+          <th>대표 응답 패턴</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Reviews (외부)</td>
+          <td>★★★★★ 압도적 1위</td>
+          <td>"Reviews from people in similar situations", "Trustpilot", "Reviews from same country", "Videos speaking about the process"</td>
+        </tr>
+        <tr>
+          <td>Reddit (특정 채널)</td>
+          <td>★★★★★ 자주 등장</td>
+          <td>"Positive reviews on Reddit", "I check Reddit reviews", "I do a lot of research on Reddit"</td>
+        </tr>
+        <tr>
+          <td>English localization</td>
+          <td>★★★★ 매우 높음</td>
+          <td>"Smooth UI; clear and accurate (not machine translated) English", "Good translations", "FAQ in English"</td>
+        </tr>
+        <tr>
+          <td>Customer Service</td>
+          <td>★★★★ 매우 높음</td>
+          <td>"Quick CS responses", "Active customer support team", "Quick responses from CS"</td>
+        </tr>
+        <tr>
+          <td>PayPal / 결제 옵션</td>
+          <td>★★★ 높음</td>
+          <td>"If I'm able to use PayPal 😅", "Number of payment methods available"</td>
+        </tr>
+        <tr>
+          <td>Notifications & Updates</td>
+          <td>★★★ 높음</td>
+          <td>"Notifications are frequent regarding every step", "Updates on shipping"</td>
+        </tr>
+        <tr>
+          <td>Site appearance</td>
+          <td>★★★ 중간</td>
+          <td>"Clean and professional looking website", "Polished and secure (https)"</td>
+        </tr>
+        <tr>
+          <td>Word of mouth</td>
+          <td>★★★ 중간</td>
+          <td>"Recommendations from friends", "If someone I know used it before"</td>
+        </tr>
+        <tr>
+          <td>Buyer protection</td>
+          <td>★★ 중간</td>
+          <td>"Refunded if things go wrong", "Customer protection policies"</td>
+        </tr>
+        <tr>
+          <td>Seller verification</td>
+          <td>★★ 중간</td>
+          <td>"Seller verified" 마크, 셀러 리뷰</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="obs-grid">
+      <div class="obs-card accent">
+        <div class="ic-label">관찰 ①</div>
+        <div class="ic-title">Reviews가 신뢰의 절대적 1순위</div>
+        <p>"무엇이 신뢰하게 만드냐"는 질문에 가장 많이 등장한 단어가 <strong>"reviews"</strong>. 하나의 단어로 신뢰 형성을 정의하는 응답이 다수. 글로벌 유저들의 신뢰 형성 메커니즘은 review-first 구조라는 명확한 신호.</p>
+      </div>
+      <div class="obs-card gold">
+        <div class="ic-label">관찰 ②</div>
+        <div class="ic-title">Reddit이 일반적 언급이 아닌 구체적 행동 패턴</div>
+        <p>"I check Reddit before buying", "Reddit reviews", "Search Reddit for scam comments" — 단순 단어가 아니라 <strong>구체적 검증 행동의 채널로 등장</strong>. r/kpop, r/kpopmerch 등 K-pop 커뮤니티에서의 평판이 외부 리뷰 페이지처럼 작동하고 있음.</p>
+      </div>
+      <div class="obs-card warn">
+        <div class="ic-label">관찰 ③</div>
+        <div class="ic-title">"Not machine translated English" — 번역 품질이 곧 신뢰</div>
+        <p>한 응답이 명시적으로 "기계 번역이 아닌, 명확하고 정확한 영어"를 신뢰 조건으로 꼽음. <strong>유저들에게 영어 품질은 cosmetic이 아니라 진짜 비즈니스인지를 판단하는 신호</strong>. 어색한 번역이 곧 신뢰 손실로 연결되는 구조.</p>
+      </div>
+      <div class="obs-card green">
+        <div class="ic-label">관찰 ④</div>
+        <div class="ic-title">"Reviews + Refund guarantee" — 신뢰의 더블 보험</div>
+        <p>한 응답이 두 가지를 함께 묶음 — "Reviews and knowing that you will get refunded if things do go wrong." <strong>유저들에게 신뢰는 사회적 증거(리뷰)와 제도적 증거(환불 보장)가 같이 있을 때 가장 단단해진다</strong>는 정서적 구조.</p>
+      </div>
+    </div>
+  </section>
+
+  <hr class="div">
+
+  <!-- SECTION 9: COMPETITORS -->
+  <section id="s9">
+    <div class="section-intro">
+      <h2>09 · 경쟁 플랫폼 — 함께 쓰는 곳들</h2>
+      <p class="section-desc">"Bunjang 외에 어떤 플랫폼을 쓰고, 그곳이 Bunjang보다 잘하는 점은?" — 250명 자유응답</p>
+    </div>
+
+    <p style="padding-left: 22px; color: var(--muted); font-size: 14px; margin-bottom: 24px;">
+      구매자 423명 중 251명(59%)이 다른 플랫폼을 함께 사용. 이들은 Bunjang의 가장 정확한 비교 대상을 일상적으로 알고 있는 집단.
+    </p>
+
+    <table class="comp-table">
+      <thead>
+        <tr>
+          <th>플랫폼</th>
+          <th>언급 빈도</th>
+          <th>유저가 말하는 강점 (직접 인용)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Buyee (일본)</td>
+          <td>★★★★★ 1위</td>
+          <td>
+            <span class="strength">— Quick order confirmations (instant or 30 min)</span>
+            <span class="strength">— Excellent English customer service</span>
+            <span class="strength">— Reasonable shipping</span>
+            <span class="strength">— Hardly any cancellations</span>
+            <span class="strength">— Built-in proxy</span>
+          </td>
+        </tr>
+        <tr>
+          <td>Mercari Japan</td>
+          <td>★★★★★ 1위급</td>
+          <td>
+            <span class="strength">— More variety for K-pop merch (역설적)</span>
+            <span class="strength">— Clear listing prices, no need to contact seller</span>
+            <span class="strength">— Notifications neatly organized</span>
+            <span class="strength">— Fast CS (24-48h)</span>
+            <span class="strength">— "There's no need to contact a seller to create a listing"</span>
+          </td>
+        </tr>
+        <tr>
+          <td>Pocamart</td>
+          <td>★★★★ 직접 경쟁자</td>
+          <td>
+            <span class="strength">— "Extremely straightforward and streamlined UI"</span>
+            <span class="strength">— Excellent English explanations</span>
+            <span class="strength">— "No missing features compared to Korean version"</span>
+            <span class="strength">— 포토카드 전문</span>
+          </td>
+        </tr>
+        <tr>
+          <td>Kfriday</td>
+          <td>★★★★ 강력한 경쟁자</td>
+          <td>
+            <span class="strength">— "Faster, better pricing, better customer service"</span>
+            <span class="strength">— Streamlined ordering process</span>
+            <span class="strength">— "Never feel ripped off on shipping"</span>
+            <span class="strength">— ⚠️ 강한 옹호자 존재</span>
+          </td>
+        </tr>
+        <tr>
+          <td>Neokyo (일본)</td>
+          <td>★★★ 다수 언급</td>
+          <td>
+            <span class="strength">— Cheaper than Buyee</span>
+            <span class="strength">— Frequent coupons</span>
+            <span class="strength">— Easier Japanese-based fandom access</span>
+          </td>
+        </tr>
+        <tr>
+          <td>Hallyusuperstore</td>
+          <td>★★ K-pop 전문</td>
+          <td>
+            <span class="strength">— Email updates 자동 발송</span>
+            <span class="strength">— Instagram에 신상품 업데이트</span>
+            <span class="strength">— Easy to use interface</span>
+          </td>
+        </tr>
+        <tr>
+          <td>Goofish (중국)</td>
+          <td>★★ 흥미로운 언급</td>
+          <td>
+            <span class="strength">— ⭐ 사진 검색 기능 (search by image)</span>
+            <span class="strength">— 셀러와 직접 대화 가능</span>
+            <span class="strength">— "Bunjang에 없는 두 가지 기능"</span>
+          </td>
+        </tr>
+        <tr>
+          <td>Danzzac (한국)</td>
+          <td>★ 소수 언급</td>
+          <td>
+            <span class="strength">— KRW 결제 지원</span>
+            <span class="strength">— 사진 인증 무료</span>
+            <span class="strength">— 합배송 무료</span>
+          </td>
+        </tr>
+        <tr>
+          <td>Delivered Korea (DK)</td>
+          <td>★★★★ 특수 위치</td>
+          <td>
+            <span class="strength">— 일부 응답: "DK 덕분에 Bunjang을 신뢰함"</span>
+            <span class="strength">— ⚠️ 다른 응답: "더 이상 추천하지 않는다"</span>
+            <span class="strength">— 보완재이자 동시에 마찰 지점</span>
+          </td>
+        </tr>
+        <tr>
+          <td>eBay</td>
+          <td>★★ 일반 비교 대상</td>
+          <td>
+            <span class="strength">— Buyer protection 강함</span>
+            <span class="strength">— Import fee 미리 표시</span>
+            <span class="strength">— Tracking 명확</span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="obs-grid">
+      <div class="obs-card accent">
+        <div class="ic-label">관찰 ①</div>
+        <div class="ic-title">실제 비교 대상은 일본 플랫폼 + K-pop 전문 플랫폼</div>
+        <p>가장 자주 등장한 비교 대상은 <strong>Buyee, Mercari Japan</strong>. 흥미로운 점은 한국 굿즈를 살 때조차 일본 플랫폼을 우회 경로로 쓰는 패턴. eBay·Amazon보다 이쪽이 압도적으로 많이 언급됨.</p>
+      </div>
+      <div class="obs-card warn">
+        <div class="ic-label">관찰 ②</div>
+        <div class="ic-title">Kfriday에 대한 강한 옹호 응답이 등장</div>
+        <p>한 응답자가 "Kfriday가 Bunjang보다 잘하는 점을 다 적기엔 시간이 너무 걸린다(it would take my eons)"고 표현. <strong>단순한 다른 옵션이 아니라, 강한 옹호자를 가진 직접 경쟁자</strong>. 별도 모니터링이 필요한 플랫폼.</p>
+      </div>
+      <div class="obs-card green">
+        <div class="ic-label">관찰 ③</div>
+        <div class="ic-title">"Bunjang has more rare stuff" — 매물의 폭은 강점</div>
+        <p>여러 응답에서 "Mercari/Buyee보다 Bunjang에 더 희귀한 매물이 많다"는 직접 비교가 등장. <strong>매물 카탈로그 자체는 유저들이 인정하는 차별점</strong>으로 작동하고 있다.</p>
+      </div>
+      <div class="obs-card gold">
+        <div class="ic-label">관찰 ④</div>
+        <div class="ic-title">반복 등장한 두 가지 기능 — Quick confirmation, Photo search</div>
+        <p>Buyee의 즉시 주문 확인, Goofish의 이미지 검색 — 두 기능이 직접 비교 발언에서 명시적으로 언급됨. <strong>유저들이 다른 플랫폼에서 이미 익숙해진 기능들</strong>로, 부재 자체가 마찰점으로 인지된다.</p>
+      </div>
+    </div>
+  </section>
+
+  <hr class="div">
+
+  <!-- SECTION 10: PAINPOINTS -->
+  <section id="s10">
+    <div class="section-intro">
+      <h2 class="green">10 · 페인포인트 — 9가지 디테일</h2>
+      <p class="section-desc">자유응답 1,500여 건에서 추출. 비슷한 내용은 묶어서 정리. 빈도 + 직접 인용 중심.</p>
+    </div>
+
+    <!-- PAIN 1 -->
+    <div class="pain-card severe">
+      <div class="pain-header">
+        <div class="pain-title">① 셀러 커뮤니케이션 불가 — 모든 페인의 1순위</div>
+        <span class="severity">CRITICAL · 빈도 ★★★★★</span>
+      </div>
+      <div class="pain-body">
+        <p>50개 이상의 자유응답에서 직접 언급된 가장 큰 마찰점. "메시지 보내고 싶다", "셀러가 사전 소통 요구하는데 연락 못한다"는 응답이 압도적으로 반복.</p>
+        <p>특히 셀러가 listing description에 <strong>"Please message me first before purchasing"</strong>이라고 적어둔 상품이 많은데, 글로벌 유저는 메시지를 보낼 수단이 없음. 그 결과 셀러는 다른 구매자를 찾고, 글로벌 유저의 주문은 일방적 취소.</p>
+      </div>
+      <div class="pain-quotes">
+        <div class="pain-quotes-label">유저 직접 인용</div>
+        <div class="mini-quote">"Please add a DM feature for global users so we can message sellers directly!!!!"</div>
+        <div class="mini-quote">"I've had so many purchases canceled because I'm unable to talk to the sellers about being interested in an item 😭"</div>
+        <div class="mini-quote">"There's a lot of listings that say that you have to contact them but there's no actual way to do so."</div>
+        <div class="mini-quote">"Sellers description said to message them first... the global site doesn't have a messaging option. This seems like a way for the seller to find a buyer on bunjang, but then take the sale offline, which is riskier and not an option for global buyers."</div>
+        <div class="mini-quote">"I wish there was a way for foreign buyers to contact sellers directly instead of needing a proxy. It slows transactions and makes the buying experience less enjoyable when you know the item you want can be purchased out from under you."</div>
+      </div>
+    </div>
+
+    <!-- PAIN 2 -->
+    <div class="pain-card severe">
+      <div class="pain-header">
+        <div class="pain-title">② 묶음 리스팅 / 가격 모호성</div>
+        <span class="severity">CRITICAL · 빈도 ★★★★</span>
+      </div>
+      <div class="pain-body">
+        <p>한 listing에 여러 아이템이 묶여 있고, 사진엔 여러 개가 있지만 <strong>그게 묶음 가격인지 개별 가격인지 불분명</strong>. 구매했더니 셀러가 "이건 묶음 가격이 아니다"라고 해서 취소되는 사례가 다수. 셀러 커뮤니케이션이 안 되니 사전 확인도 불가.</p>
+        <p>유저 회피 행동: "I leave a note in the description", "I screenshot and circle the item I want", "I compare multiple listings to confirm price". 모든 우회는 본질적으로 listing 구조 자체의 문제.</p>
+      </div>
+      <div class="pain-quotes">
+        <div class="pain-quotes-label">유저 직접 인용</div>
+        <div class="mini-quote">"I think it would be better if items were listed as individual items, if there is no intention to sell multiple items in one photo as bulk purchases."</div>
+        <div class="mini-quote">"It would be nice to have improvements to the multiple items on one listing — maybe multiple drop downs so you can pick the item you want like on eBay or Etsy."</div>
+        <div class="mini-quote">"yeah; the descriptions when they say example bulk 40 idk if price is 40 or 40 items"</div>
+        <div class="mini-quote">"Bulk purchases can be a gamble because they don't always include what's shown in the listing."</div>
+        <div class="mini-quote">"From the perspective of a foreign buyer who can't contact a seller, I believe the purchasing process would be streamlined by limiting multiple individual items in a single listing."</div>
+      </div>
+    </div>
+
+    <!-- PAIN 3 -->
+    <div class="pain-card severe">
+      <div class="pain-header">
+        <div class="pain-title">③ 셀러발 일방 취소</div>
+        <span class="severity">CRITICAL · 빈도 ★★★★</span>
+      </div>
+      <div class="pain-body">
+        <p>"<strong>25%의 확률로 주문이 취소된다</strong>"는 표현이 응답에서 직접 등장. 다른 응답들도 비슷한 정서. 취소 자체보다 "왜 취소됐는지 모름 + 내가 결정하지 못함 + 다시 검색해서 사야 함"의 누적 피로가 핵심.</p>
+        <p>셀러 커뮤니케이션 불가가 직접 원인. 셀러는 사전 협의를 원하는데 글로벌 유저는 협의 못함 → 셀러는 일방 취소.</p>
+      </div>
+      <div class="pain-quotes">
+        <div class="pain-quotes-label">유저 직접 인용</div>
+        <div class="mini-quote">"There's always a period of hesitation after paying because there's a 25% chance my order gets canceled and refunded, not by my own choice."</div>
+        <div class="mini-quote">"My early interactions with your site saw unfulfilled or cancelled orders because the seller decided they wanted to charge more for the item."</div>
+        <div class="mini-quote">"My only concern was 'will the seller cancel' because it happens quite often unfortunately."</div>
+        <div class="mini-quote">"Sometimes I lose on an item I paid for, as the seller doesn't wait and the item sold to someone the seller can actually communicate with directly."</div>
+        <div class="mini-quote">"Seller cancels orders without explanation or warning"</div>
+      </div>
+    </div>
+
+    <!-- PAIN 4 -->
+    <div class="pain-card">
+      <div class="pain-header">
+        <div class="pain-title">④ 배송비 — 비싸고, 예측 불가능</div>
+        <span class="severity med">HIGH · 빈도 ★★★★</span>
+      </div>
+      <div class="pain-body">
+        <p>대부분 응답이 "배송비가 비싸다"에 수렴. 디테일을 보면 더 미묘함 — <strong>(1) 배송비 자체가 비쌈 (2) 결제 전에 배송비가 안 보임 (3) 같은 셀러의 여러 상품도 따로 배송비 부과 (4) 5-10% webuy 수수료 추가</strong>.</p>
+        <p>특히 "체크아웃 직전까지 배송비가 안 보이는 것"이 결정적 마찰점. 배송비가 상품가를 넘어서 구매를 포기하는 케이스 직접 등장.</p>
+      </div>
+      <div class="pain-quotes">
+        <div class="pain-quotes-label">유저 직접 인용</div>
+        <div class="mini-quote">"Shipping costs. Doesn't seem reasonable & I'm scared to check usually. It brings a bit of anxiety because it's so unpredictable."</div>
+        <div class="mini-quote">"I hope that different items sold by the same seller can no longer be charged excessive shipping fees at checkout; this should be possible to combine shipping costs."</div>
+        <div class="mini-quote">"I did not like not knowing how much international shipping is before buying item."</div>
+        <div class="mini-quote">"Would love for you guys to consider not charging for the U-keep boxes since we are now being charged 5%-10% for webuy services."</div>
+        <div class="mini-quote">"I had to pay $80 to ship what amounted to less than 1lb of small items."</div>
+      </div>
+    </div>
+
+    <!-- PAIN 5 -->
+    <div class="pain-card">
+      <div class="pain-header">
+        <div class="pain-title">⑤ 검색 / 필터 — 영어 검색 작동 안 함, 사진 검색 부재</div>
+        <span class="severity med">HIGH · 빈도 ★★★</span>
+      </div>
+      <div class="pain-body">
+        <p>"영어로 검색하면 결과 없음, 한국어로 검색해도 결과가 더 잘 나오지 않음, 그래서 Google 이미지 검색으로 우회한다"는 패턴이 다수. 또한 <strong>"신상이 신상으로 안 보이고 오래된 listing이 위로 올라온다"</strong>는 정렬 이슈도 명확히 등장. 사진 검색 기능 요청도 등장.</p>
+      </div>
+      <div class="pain-quotes">
+        <div class="pain-quotes-label">유저 직접 인용</div>
+        <div class="mini-quote">"The search function sometimes doesn't work as well — I try in English but it won't come up, but in Korean also won't, so I have to use Google image search."</div>
+        <div class="mini-quote">"Searching in Korean brings better results... I hope it'll be easier to search stuff in English."</div>
+        <div class="mini-quote">"Pls add a photo find button, I need help finding stuff through photos."</div>
+        <div class="mini-quote">"New listings do not seem new, but more like older listings being pushed upwards."</div>
+        <div class="mini-quote">"Search box needs to be more details with advanced search info."</div>
+      </div>
+    </div>
+
+    <!-- PAIN 6 -->
+    <div class="pain-card">
+      <div class="pain-header">
+        <div class="pain-title">⑥ 진정성 / 가품 우려</div>
+        <span class="severity med">HIGH · 빈도 ★★★</span>
+      </div>
+      <div class="pain-body">
+        <p><strong>"포토카드는 진위 검증이 어렵다"</strong>, "명품 가품이 검색 결과에 섞여 있다", "셀러가 원본 사진이 아닌 다른 사진을 올려서 의심된다"는 패턴이 다수 등장.</p>
+        <p>유저 회피 행동: 셀러 리뷰 확인, Reddit에서 검색, 작은 금액부터 시도, 의심되면 그냥 포기. 한 응답이 핵심을 짚음 — <strong>"It would be great if 'authentic - yes or no' was a compulsory checkbox"</strong>.</p>
+      </div>
+      <div class="pain-quotes">
+        <div class="pain-quotes-label">유저 직접 인용</div>
+        <div class="mini-quote">"It's hard to tell whether something is authentic (especially merch)."</div>
+        <div class="mini-quote">"Filter out counterfeit luxury goods in the search results please!"</div>
+        <div class="mini-quote">"I skipped the post entirely. Did not want to risk buying a fake item."</div>
+        <div class="mini-quote">"There are fake photocards on the market, so I try to check for seller background, and their other listings. If I have doubts I will rather skip."</div>
+        <div class="mini-quote">"Some seller does not upload the original photo of a product. that makes us feel concern about the item we bought."</div>
+      </div>
+    </div>
+
+    <!-- PAIN 7 -->
+    <div class="pain-card">
+      <div class="pain-header">
+        <div class="pain-title">⑦ 앱 부재 / USD 단일 통화</div>
+        <span class="severity med">MEDIUM · 빈도 ★★★</span>
+      </div>
+      <div class="pain-body">
+        <p>글로벌 유저용 영어 앱이 없어 브라우저로만 써야 한다는 불만. 결제는 USD only — 동남아·중남미 유저들의 환전 부담 호소. PayPal 외 다른 결제 수단 요청도 등장.</p>
+      </div>
+      <div class="pain-quotes">
+        <div class="pain-quotes-label">유저 직접 인용</div>
+        <div class="mini-quote">"Hopefully you guys have an English app for us international buyers instead of shopping in a browser."</div>
+        <div class="mini-quote">"Make it multi-currency payment instead of just in USD."</div>
+        <div class="mini-quote">"Translate into English or Spanish."</div>
+        <div class="mini-quote">"Me gustaría que traten de mejorar las opciones de envíos, en argentina es mucho más fácil traer por DHL." (스페인어 응답)</div>
+      </div>
+    </div>
+
+    <!-- PAIN 8 -->
+    <div class="pain-card">
+      <div class="pain-header">
+        <div class="pain-title">⑧ 번역 품질</div>
+        <span class="severity med">MEDIUM · 빈도 ★★★</span>
+      </div>
+      <div class="pain-body">
+        <p>설명문 자동 번역이 부정확해서 정확히 무엇을 사는지 알기 어렵다는 불만. 신뢰 신호 섹션에서도 "machine translated가 아닌 정확한 영어"가 신뢰 조건으로 등장. <strong>번역 품질이 신뢰의 인프라로 작동</strong>.</p>
+      </div>
+      <div class="pain-quotes">
+        <div class="pain-quotes-label">유저 직접 인용</div>
+        <div class="mini-quote">"Sometimes the auto translation feature for item descriptions can be off, making it difficult to understand exactly how or what the seller is selling."</div>
+        <div class="mini-quote">"English users have to rely on translation and some translation may not be so accurate."</div>
+        <div class="mini-quote">"I had to double check translations to properly figure out what I was actually purchasing."</div>
+        <div class="mini-quote">"Translations of descriptions to English can be slightly off."</div>
+      </div>
+    </div>
+
+    <!-- PAIN 9 -->
+    <div class="pain-card">
+      <div class="pain-header">
+        <div class="pain-title">⑨ DK 의존도 / 멀티스텝 피로</div>
+        <span class="severity low">MEDIUM · 빈도 ★★</span>
+      </div>
+      <div class="pain-body">
+        <p>"Bunjang에서 사고 → DK로 넘어가서 결제 → 다시 Bunjang으로 돌아오는" 멀티스텝이 복잡함. 일부 유저는 "DK가 변경된 후 더 이상 추천하지 않는다"는 강한 부정 응답까지. <strong>프록시 의존이 신뢰의 안전장치이자 동시에 마찰점</strong>이라는 양면성.</p>
+      </div>
+      <div class="pain-quotes">
+        <div class="pain-quotes-label">유저 직접 인용</div>
+        <div class="mini-quote">"a bit of a hassle to jump from 1 app to another just to purchase an item from Bunjang."</div>
+        <div class="mini-quote">"Buying from DK is consistently a terrible experience and I hope you all take note of these answers seriously."</div>
+        <div class="mini-quote">"Being taken off of bunjang to sign up for a delivered korea account separately."</div>
+        <div class="mini-quote">"If it were not for Delivered Korea I would be a bit suspicious about Bunjang." (반대 정서)</div>
+      </div>
+    </div>
+
+    <!-- ADDITIONAL FEATURE REQUESTS -->
+    <h3 class="green">📌 추가 기능 요청</h3>
+    <div class="badge-grid">
+      <span class="badge"><span class="badge-dot gold"></span> Pre-order / 예약 구매 지원</span>
+      <span class="badge"><span class="badge-dot gold"></span> Send offer / 가격 제안 기능</span>
+      <span class="badge"><span class="badge-dot gold"></span> Auction / 경매 옵션</span>
+      <span class="badge"><span class="badge-dot gold"></span> Photo verification at warehouse</span>
+      <span class="badge"><span class="badge-dot gold"></span> Public Q&A on listings</span>
+      <span class="badge"><span class="badge-dot gold"></span> Better tracking visibility</span>
+      <span class="badge"><span class="badge-dot gold"></span> Free photo confirmation post-inspection</span>
+      <span class="badge"><span class="badge-dot gold"></span> 24/7 chat support</span>
+      <span class="badge"><span class="badge-dot gold"></span> Listings update when sold out</span>
+      <span class="badge"><span class="badge-dot gold"></span> Tariff / customs info upfront</span>
+      <span class="badge"><span class="badge-dot gold"></span> Pre-made message templates for sellers</span>
+    </div>
+
+    <p style="padding-left: 22px; color: var(--muted); font-size: 13px; margin-top: 18px;">
+      특히 주목할 만한 자발적 제안: <strong style="color:var(--accent3);">"Every purchase should come with a free photo to send to buyer of the product after they have been inspected at the Bunjang warehouse"</strong> — 검수 사진 자동 발송에 대한 유저측 요청.
+    </p>
+  </section>
+
+  <hr class="div">
+
+  <!-- SECTION 11: POSITIVES -->
+  <section id="s11">
+    <div class="positive-banner">
+      <h3>11 · 좋은 소식 — 사랑받는 것들</h3>
+      <p>977명 중 수많은 유저가 자발적으로 감사·애정·열정을 표현했습니다. 이 섹션은 그 목소리를 모은 곳입니다. 페인포인트가 분명하지만 — Bunjang에 대한 정서적 자산은 이미 단단합니다.</p>
+    </div>
+
+    <h3 class="green">💚 가장 따뜻한 응답들</h3>
+    <div class="love-grid">
+      <div class="love-card">
+        <span class="love-text">"Thank you so much for providing this service and giving international fans a chance to own a little piece of our idols ❣️"</span>
+        <span class="love-attr">— International K-pop fan</span>
+      </div>
+      <div class="love-card">
+        <span class="love-text">"Bunjang is a life saver in my k-pop fangirling era."</span>
+        <span class="love-attr">— Survey response</span>
+      </div>
+      <div class="love-card">
+        <span class="love-text">"I'd just love to say thank you for creating such a website that allows me to have great access to Korean merchandise from so far away. as a collector it truly has me in love with Bunjang i wish i could work here!!"</span>
+        <span class="love-attr">— Collector</span>
+      </div>
+      <div class="love-card">
+        <span class="love-text">"You're doing a great job making Korean pop culture more accessible to people around the world. The platform already offers a unique and exciting selection, and it's clear how much effort goes into curating and sharing these items."</span>
+        <span class="love-attr">— Heartfelt letter</span>
+      </div>
+      <div class="love-card">
+        <span class="love-text">"I am thankful for this site, now i get to hold and snuggle one of my favorite characters as a plush!"</span>
+        <span class="love-attr">— Collector</span>
+      </div>
+      <div class="love-card">
+        <span class="love-text">"很喜欢闪电能够让中国的我收到自己喜欢的韩国周边... 但作者和读者对于角色的爱却联系了起来。爱你闪电"</span>
+        <span class="love-attr">— Chinese user (Love Bunjang)</span>
+      </div>
+      <div class="love-card">
+        <span class="love-text">"I have hopes of being able to buy BTS things I thought I'd never find."</span>
+        <span class="love-attr">— New buyer</span>
+      </div>
+      <div class="love-card">
+        <span class="love-text">"I love the website design & the way the whole process is designed!"</span>
+        <span class="love-attr">— Active buyer</span>
+      </div>
+      <div class="love-card">
+        <span class="love-text">"Yes!! I can find anything I want on the site — it's just so easy and affordable."</span>
+        <span class="love-attr">— Repeat buyer</span>
+      </div>
+      <div class="love-card">
+        <span class="love-text">"You're doing an amazing job and thank you for giving us the opportunity to buy from Korea easily 🖤. I like how easy and accessible Bunjang is. The website is very intuitive."</span>
+        <span class="love-attr">— Heartfelt note</span>
+      </div>
+      <div class="love-card">
+        <span class="love-text">"thank you for being easy and safe to use!"</span>
+        <span class="love-attr">— Survey response</span>
+      </div>
+      <div class="love-card">
+        <span class="love-text">"I love your site thank you for making it global!"</span>
+        <span class="love-attr">— Survey response</span>
+      </div>
+    </div>
+
+    <h3 class="gold">🎯 잘 작동하는 부분 — 유저들이 직접 칭찬한 것들</h3>
+    <div class="obs-grid">
+      <div class="obs-card green">
+        <div class="ic-label">Strength ①</div>
+        <div class="ic-title">매물의 폭과 발견의 즐거움</div>
+        <p>"Yes!! I can find anything I want on the site." "Bunjang has pretty much anything and everything that I am looking for." "It's a rabbit hole of items." 유저들이 가장 자주 칭찬하는 지점이 <strong>매물의 다양성과 희귀성</strong>.</p>
+      </div>
+      <div class="obs-card green">
+        <div class="ic-label">Strength ②</div>
+        <div class="ic-title">결제 / 도착 프로세스 — 한 번 익숙해지면 좋다</div>
+        <p>"The purchasing process is very clear." "Check-out process was simple." "It arrived the same day!" <strong>처음 한 번 통과하면 다음 거래는 매끄럽다는 평가가 다수</strong>. 진입 장벽만 낮추면 retention은 잘 작동.</p>
+      </div>
+      <div class="obs-card green">
+        <div class="ic-label">Strength ③</div>
+        <div class="ic-title">PayPal 결제 + 빠른 배송 도착</div>
+        <p>"I used PayPal — extremely fast! it arrived at the warehouse in just a few days." "Most recently you have been shipping through FedEx. They are very professional and fast." <strong>물류 파트너십이 신뢰 자산으로 작동</strong>.</p>
+      </div>
+      <div class="obs-card green">
+        <div class="ic-label">Strength ④</div>
+        <div class="ic-title">자동 환불 시스템</div>
+        <p>"I've been automatically refunded every time an order was canceled on me." 취소 자체는 페인이지만, <strong>환불 자동화는 신뢰 형성에 직접 기여하는 잘 작동하는 안전장치</strong>.</p>
+      </div>
+      <div class="obs-card green">
+        <div class="ic-label">Strength ⑤</div>
+        <div class="ic-title">번역 + 이미지 가독성 — 일본 플랫폼 대비 우위</div>
+        <p>"I do appreciate that the interface does seem to translate and pull up the correct items I am looking for unlike Japanese platforms I am using." <strong>일본 플랫폼 대비 번역 품질이 더 낫다는 직접 비교 응답</strong>이 등장.</p>
+      </div>
+      <div class="obs-card green">
+        <div class="ic-label">Strength ⑥</div>
+        <div class="ic-title">정서적 연결 — 단순 쇼핑 이상의 의미</div>
+        <p>"connecting creators and readers through love for characters." "It truly has me in love with Bunjang." <strong>유저들이 Bunjang을 단순 쇼핑 도구가 아닌 자신의 사랑을 잇는 매개체로 인식</strong>.</p>
+      </div>
+    </div>
+
+    <h3 class="green">📈 잘하고 있는 것들 — 데이터 요약</h3>
+    <div class="stat-grid">
+      <div class="stat-card">
+        <div class="num green">54%</div>
+        <div class="stat-label">구매자 중 별다른 우려 없이<br>거래를 마침</div>
+      </div>
+      <div class="stat-card">
+        <div class="num green">52%</div>
+        <div class="stat-label">"Hype" — 갈망하던 것을<br>마침내 손에 넣은 성취감</div>
+      </div>
+      <div class="stat-card">
+        <div class="num green">88%</div>
+        <div class="stat-label">긍정 감정 비율<br>(Hype + Relief + Pride)</div>
+      </div>
+      <div class="stat-card">
+        <div class="num green">38%</div>
+        <div class="stat-label">"Can't get anywhere else"<br>포지셔닝 동의율</div>
+      </div>
+      <div class="stat-card">
+        <div class="num green">8%</div>
+        <div class="stat-label">"그냥 흔한 마켓"이라는<br>인식 — 매우 낮음</div>
+      </div>
+      <div class="stat-card">
+        <div class="num green">313</div>
+        <div class="stat-label">자유 의견 응답 — 그만큼<br>유저들이 마음을 줬다는 신호</div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="div">
+
+  <!-- CLOSING -->
+  <div class="exec-summary">
+    <h3>이번 스냅샷이 보여주는 것</h3>
+    <p style="font-size: 16px; color: var(--text); line-height: 1.8; padding-left: 0;">
+      977명의 글로벌 유저가 그리는 Bunjang Global의 현재 모습은 — <strong style="color: var(--accent);">"한국적이고, 희귀하고, 사람들이 사랑하지만, 처음 도달하기까지 마찰이 있는 곳"</strong>입니다. 한 번 거래에 도달한 유저는 88%가 긍정 감정을 가장 강하게 느끼고, 절반 이상은 별다른 어려움 없이 거래를 마칩니다. 그러나 첫 거래까지의 길에는 셀러 커뮤니케이션 부재, 묶음 리스팅의 모호함, 셀러발 일방 취소, 배송비 예측 불가능성, 가품 우려, 영어 검색 작동 불가 등 명확한 마찰점들이 누적되어 있습니다. 신뢰는 외부 리뷰와 영어 품질로부터 형성되며, 유저들은 Bunjang을 친구·큐레이터·팬이라는 다양한 인격으로 동시에 떠올립니다. 이것이 977명이 보여주는 — Bunjang Global의 지금, 이 순간.
+    </p>
+  </div>
+
+  <div class="disclaimer">
+    📊 본 리포트는 2026년 4월 22일~28일 수집된 977명의 응답을 기반으로 합니다. 자유응답 인용은 원문 그대로이며, 비영어 응답은 의미 전달을 위해 일부 영어 번역을 함께 제공했습니다. 색상(Color) 필드는 기술적 이슈로 응답 수집이 정상적으로 되지 않아 분석에서 제외했습니다.
+  </div>
+
+</main>
+</body>
+</html>
